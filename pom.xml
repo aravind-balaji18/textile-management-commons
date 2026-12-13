@@ -11,7 +11,7 @@
 
 	<groupId>com.aarudh</groupId>
 	<artifactId>textile-management-commons</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.1.0</version>
 	<name>textile-management-commons</name>
 
 	<properties>
@@ -24,4 +24,12 @@
 			<artifactId>jakarta.validation-api</artifactId>
 		</dependency>
 	</dependencies>
+
+	<distributionManagement>
+		<repository>
+			<id>github</id>
+			<name>GitHub Packages</name>
+			<url>https://maven.pkg.github.com/aravind-balaji18/textile-management-commons</url>
+		</repository>
+	</distributionManagement>
 </project>
