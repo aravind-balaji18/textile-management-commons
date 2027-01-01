@@ -22,6 +22,11 @@ public record CreatePurchaseOrderRequest(
 
         OrderType orderType,
 
-        @DecimalMin("0.0") BigDecimal allocatedPurchaseAmount
+        @DecimalMin("0.0") BigDecimal allocatedPurchaseAmount,
+        String workflowTemplate
 ) {
+    public CreatePurchaseOrderRequest(String poNumber, UUID customerId, LocalDate deliveryDate,
+                                      OrderType orderType, BigDecimal allocatedPurchaseAmount) {
+        this(poNumber, customerId, deliveryDate, orderType, allocatedPurchaseAmount, null);
+    }
 }

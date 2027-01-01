@@ -22,5 +22,6 @@ public record PurchaseOrderResponse (
     LocalDateTime createdAt,
     LocalDateTime updatedAt,
     UUID customerId,
-    String customerName
+    String customerName,
+    Workflow.Board workflow
 ) { }
