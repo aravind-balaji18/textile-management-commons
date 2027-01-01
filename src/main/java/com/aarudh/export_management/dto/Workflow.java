@@ -45,6 +45,7 @@ public final class Workflow {
                          List<Rule> rules, Notifications notifications) {}
     public record TemplateName(OrderType type, String name) {}
     public record Save(Config config, Scope scope, Set<UUID> selected) {}
+    public record ActiveOrder(UUID id, String poNumber, String template) {}
     public record Preview(Config config, LocalDateTime created, LocalDate delivery) {}
     public record Action(Operation operation, String key, String reason, long sequence) {}
     public record FileVersion(String name, LocalDateTime uploaded) {}
