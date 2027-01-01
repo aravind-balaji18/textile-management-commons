@@ -43,6 +43,7 @@ public final class Workflow {
 
     public record Config(OrderType type, String name, int revision, List<Step> steps,
                          List<Rule> rules, Notifications notifications) {}
+    public record TemplateName(OrderType type, String name) {}
     public record Save(Config config, Scope scope, Set<UUID> selected) {}
     public record Preview(Config config, LocalDateTime created, LocalDate delivery) {}
     public record Action(Operation operation, String key, String reason, long sequence) {}
