@@ -6,12 +6,14 @@ import jakarta.validation.constraints.DecimalMin;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.UUID;
 
 public record UpdatePurchaseOrderRequest(
         String poNumber,
         LocalDate deliveryDate,
         PurchaseOrderStatus status,
         OrderType orderType,
-        @DecimalMin("0.0") BigDecimal allocatedPurchaseAmount
+        @DecimalMin("0.0") BigDecimal allocatedPurchaseAmount,
+        UUID customerId
 ) {
 }

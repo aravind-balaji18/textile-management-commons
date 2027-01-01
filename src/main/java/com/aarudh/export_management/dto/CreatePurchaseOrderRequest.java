@@ -7,11 +7,15 @@ import com.aarudh.export_management.model.enums.OrderType;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.UUID;
 
 public record CreatePurchaseOrderRequest(
 
         @NotBlank
         String poNumber,
+
+        @NotNull
+        UUID customerId,
 
         @NotNull
         LocalDate deliveryDate,

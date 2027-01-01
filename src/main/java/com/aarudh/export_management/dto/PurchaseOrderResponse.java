@@ -20,5 +20,7 @@ public record PurchaseOrderResponse (
     LocalDateTime dispatchedAt,
     LocalDateTime closedAt,
     LocalDateTime createdAt,
-    LocalDateTime updatedAt
+    LocalDateTime updatedAt,
+    UUID customerId,
+    String customerName
 ) { }
