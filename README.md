@@ -2,9 +2,9 @@
 
 Shared request/response DTOs and API enums used by the backend and desktop UI.
 
-Maven coordinates: `com.aarudh:textile-management-commons:0.5.0`.
+Maven coordinates: `com.aarudh:textile-management-commons:0.6.0`.
 
-This version adds session/access contracts, a shared active-PO summary for workflow revisions, and workflow template names. Install it before building the matching backend and desktop client.
+This version adds process deadline and estimated-schedule response fields. Install it before building the matching backend and desktop client.
 
 ## Local development
 
@@ -19,8 +19,8 @@ This installs the artifact only in your local Maven repository.
 The `Publish Maven package` GitHub Actions workflow publishes this artifact to GitHub Packages when a `v*` tag is pushed. The tag must match the version in `pom.xml`; for this release:
 
 ```bash
-git tag v0.5.0
-git push origin v0.5.0
+git tag v0.6.0
+git push origin v0.6.0
 ```
 
 The workflow uses `GITHUB_TOKEN`; no package token should be committed to this repository.

@@ -14,7 +14,8 @@ import java.util.UUID;
 public final class Workflow {
     private Workflow() {}
 
-    public enum Trigger { PO_CREATED, DELIVERY_DATE, PROCESS_STARTED, PROCESS_COMPLETED, DOCUMENT_UPLOADED, DOCUMENT_APPROVED }
+    public enum Trigger { PO_CREATED, DELIVERY_DATE, PROCESS_STARTED, PROCESS_COMPLETED, PROCESS_MAX,
+        DOCUMENT_UPLOADED, DOCUMENT_APPROVED }
     public enum Unit { MINUTES, HOURS, DAYS, WORKING_DAYS }
     public enum Importance { LOW, MEDIUM, HIGH, CRITICAL }
     public enum Level { NORMAL, YELLOW, RED, OVERDUE }
@@ -46,15 +47,17 @@ public final class Workflow {
     public record TemplateName(OrderType type, String name) {}
     public record Save(Config config, Scope scope, Set<UUID> selected) {}
     public record ActiveOrder(UUID id, String poNumber, String template) {}
-    public record Preview(Config config, LocalDateTime created, LocalDate delivery) {}
+    public record Preview(Config config, LocalDateTime created) {}
     public record Action(Operation operation, String key, String reason, long sequence) {}
     public record FileVersion(String name, LocalDateTime uploaded) {}
     public record Task(Rule rule, Status status, String reason, LocalDateTime triggered,
                        LocalDateTime due, Level level, boolean satisfied, List<FileVersion> versions) {}
-    public record ProcessView(Step step, LocalDateTime started, LocalDateTime completed, String blockedBy) {}
+    public record ProcessView(Step step, LocalDateTime started, LocalDateTime completed, LocalDateTime due,
+                              Level level, String blockedBy) {}
     public record Board(String template, int revision, long sequence, boolean closed,
                         LocalDateTime now, List<ProcessView> processes, List<Task> tasks,
-                        Level level, Notifications notifications, List<String> closureBlockers) {}
+                        Level level, Notifications notifications, List<String> closureBlockers,
+                        boolean projected) {}
 
     public static Level level(Rule rule, boolean satisfied, boolean closed, LocalDateTime now, LocalDateTime due) {
         if (closed || satisfied || !rule.required() || due == null) return Level.NORMAL;
